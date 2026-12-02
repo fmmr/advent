@@ -5,6 +5,12 @@ fmmr solutions for Advent of code.
 
 ![stars](gifs/stars.png?raw=true "ascii art")
 
+## 2026
+
+[AOC](https://adventofcode.com/2026),
+[Implementations](https://github.com/fmmr/advent/tree/master/src/main/kotlin/no/rodland/advent_2026),
+[Tests](https://github.com/fmmr/advent/tree/master/src/test/kotlin/no/rodland/advent_2026)
+
 ## 2025
 
 [AOC](https://adventofcode.com/2025),
@@ -83,4 +89,4 @@ fmmr solutions for Advent of code.
 
 ![ascii art](gifs/2015.gif?raw=true "ascii art")
 
-Fredrik Rødland 2025
+Fredrik Rødland 2026

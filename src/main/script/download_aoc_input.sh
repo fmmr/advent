@@ -3,8 +3,13 @@
 MYDIR="$(dirname "$(realpath "$0")")"
 . $MYDIR/auth.txt
 
+# usage: download_aoc_input.sh [day]   (default: today's day of month)
 YEAR=$(date '+%Y')
-DAY="$(date '+%d')"
+if [ -n "$1" ]; then
+    DAY="$(printf '%02d' "$((10#$1))")"
+else
+    DAY="$(date '+%d')"
+fi
 # shellcheck disable=SC2001
 DAY_NO_ZEROS="$(echo "$DAY" | sed 's/^0*//')"
 
