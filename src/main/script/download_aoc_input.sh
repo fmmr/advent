@@ -20,9 +20,11 @@ curl -q -s "${PUZZLE_URL}" -H "cookie: session=${AOC_SESSION_COOKIE}" -o "${PUZZ
 touch "${PUZZLE_FILE_TEST}"
 
 cd "${AOC_DIR}" || exit
-git add "src/test/resources/${YEAR}/input_${DAY}_test.txt"
 git add "src/test/resources/${YEAR}/input_${DAY}.txt"
 git commit -a -m "${YEAR} - Day ${DAY} - input/init"
+
+# no need to commit this yet - it's an empty file
+git add "src/test/resources/${YEAR}/input_${DAY}_test.txt"
 cd - || exit
 
 
