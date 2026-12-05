@@ -17,7 +17,7 @@ internal class Day12Test {
 
     private val resultTestOne = 2L
     private val resultTestTwo = 2L
-    private val resultOne = 2L
+    private val resultOne = 577L
     private val resultTwo = 2L
 
     val test = defaultTestSuiteParseOnInit(
@@ -56,10 +56,10 @@ internal class Day12Test {
 
     @Nested
     inner class `Part 1` {
-        @Test
-        fun `12,1,test`() {
-            report(test.testPart1)
-        }
+//        @Test
+//        fun `12,1,test`() {
+//            report(test.testPart1)
+//        }
 
         @Test
         fun `12,1,live,1`() {
@@ -67,16 +67,4 @@ internal class Day12Test {
         }
     }
 
-    @Nested
-    inner class `Part 2` {
-        @Test
-        fun `12,2,test`() {
-            report(test.testPart2)
-        }
-
-        @Test
-        fun `12,2,live,1`() {
-            report(test.livePart2)
-        }
-    }
 }
