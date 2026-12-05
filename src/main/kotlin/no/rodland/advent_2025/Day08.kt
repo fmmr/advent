@@ -65,7 +65,23 @@ class Day08(val input: List<String>) : Day<Long, Long, Pair<List<Pos3D>, List<Pa
     }
 
     override fun partTwo(): Long {
-        return 2
+        val (points, pairs) = parsed
+
+        // step 1: same ingredients as part 1 - a lookup from point to index, and a DSU with one circuit per box
+        val indexOf = points.withIndex().associate { (i, p) -> p to i }
+        val dsu = DSU(points.size)
+        var circuits = points.size
+
+        // step 2: go through the pairs, closest first
+        for ((p, q) in pairs) {
+            // step 3: union returns true only if it really merged two circuits
+            if (dsu.union(indexOf.getValue(p), indexOf.getValue(q))) {
+                circuits--
+                // step 4: one circuit left - this connection was the last one needed
+                if (circuits == 1) return p.x.toLong() * q.x
+            }
+        }
+        error("the boxes never ended up in a single circuit")
     }
 
     override fun List<String>.parse(): Pair<List<Pos3D>, List<Pair<Pos3D, Pos3D>>> {
