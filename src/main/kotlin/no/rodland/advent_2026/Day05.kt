@@ -9,24 +9,24 @@ class Day05(val input: List<String>) : Day<Long, Long, List<Button>> {
 
     private val parsed = input.parse()
 
-    override fun partOne(): Long = reachable(fourDigitLimit = false, maxPresses = 3).sum().toLong()
-
-    override fun partTwo(): Long = reachable(fourDigitLimit = true).sum().toLong()
-
-    // layer by layer: each round only expands the numbers that were new in the previous round.
-    // stops when nothing new turns up, or when maxPresses rounds have been done.
-    private fun reachable(fourDigitLimit: Boolean, maxPresses: Int = Int.MAX_VALUE): Set<Int> {
+    override fun partOne(): Long {
         val seen = mutableSetOf(0)
         var frontier = setOf(0)
-        var presses = 0
-        while (frontier.isNotEmpty() && presses < maxPresses) {
-            frontier = frontier.flatMap { n ->
-                parsed.map { if (fourDigitLimit) it.applyWithGuard(n) else it.apply(n) }
-            }.toSet() - seen
+        repeat(3) {
+            frontier = frontier.flatMap { n -> parsed.map { it.apply(n) } }.toSet() - seen
             seen += frontier
-            presses++
         }
-        return seen
+        return seen.sum().toLong()
+    }
+
+    override fun partTwo(): Long {
+        val seen = mutableSetOf(0)
+        var frontier = setOf(0)
+        while (frontier.isNotEmpty()) {
+            frontier = frontier.flatMap { n -> parsed.map { it.applyWithGuard(n) } }.toSet() - seen
+            seen += frontier
+        }
+        return seen.sum().toLong()
     }
 
     override fun List<String>.parse(): List<Button> {
