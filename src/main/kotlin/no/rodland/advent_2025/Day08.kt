@@ -64,6 +64,7 @@ class Day08(val input: List<String>) : Day<Long, Long, Pair<List<Pos3D>, List<Pa
         return result.map { it.size }
     }
 
+    // part 2 was missing from 2025. looked at it again in 2026 and let Claude help me along the way - Claude wrote this one.
     override fun partTwo(): Long {
         val (points, pairs) = parsed
 

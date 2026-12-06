@@ -1,5 +1,7 @@
 package no.rodland.advent_2025
 
+import com.microsoft.z3.Context
+import com.microsoft.z3.Status
 import combinations
 import no.rodland.advent.Day
 
@@ -15,8 +17,27 @@ class Day10(val input: List<String>) : Day<Long, Long, List<Machine>> {
     }
 
 
-    override fun partTwo(): Long {
-        return 2
+    // part 2 was missing from 2025. looked at it again in 2026 and let Claude help me along the way - Claude wrote this one (with Z3).
+    override fun partTwo(): Long = Context().use { ctx -> machines.sumOf { fewestPresses(ctx, it) } }
+
+    // an integer linear program: how many times is each button pressed, so that every counter hits its target?
+    private fun fewestPresses(ctx: Context, machine: Machine): Long {
+        val opt = ctx.mkOptimize()
+
+        // step 1: one variable per button = number of presses, never negative
+        val presses = machine.buttons.indices.map { ctx.mkIntConst("button$it") }
+        presses.forEach { opt.Add(ctx.mkGe(it, ctx.mkInt(0))) }
+
+        // step 2: one equation per counter - the presses of every button touching it must add up to the target
+        machine.joltages.forEachIndexed { counter, target ->
+            val touching = presses.filterIndexed { j, _ -> counter in machine.counters(machine.buttons[j]) }
+            opt.Add(ctx.mkEq(ctx.mkAdd(ctx.mkInt(0), *touching.toTypedArray()), ctx.mkInt(target)))
+        }
+
+        // step 3: of all the ways to do that, take the one with the fewest presses in total
+        val handle = opt.MkMinimize(ctx.mkAdd(ctx.mkInt(0), *presses.toTypedArray()))
+        check(opt.Check() == Status.SATISFIABLE) { "no way to reach the joltages of $machine" }
+        return handle.value.toString().toLong()
     }
 
     override fun List<String>.parse(): List<Machine> {
@@ -46,4 +67,7 @@ data class Machine(val goal: Int,  val buttons: List<Int>, val joltages: List<In
     val combos = buttons.combinations()
     val validCombos = combos.filter { valid(it) }
     fun valid(combo: List<Int>) = combo.fold(0) { acc, x -> acc xor x } == goal
+
+    // part 2: the buttons are bitmasks (bit i = counter i) - which counters does this button touch?
+    fun counters(button: Int): List<Int> = joltages.indices.filter { (button shr it) and 1 == 1 }
 }

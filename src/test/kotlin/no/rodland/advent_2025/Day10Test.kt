@@ -16,7 +16,7 @@ internal class Day10Test {
     private val test10 = "2025/input_10_test.txt".readFile()
 
     private val resultTestOne = 7L
-    private val resultTestTwo = 2L
+    private val resultTestTwo = 33L
     private val resultOne = 522L
     private val resultTwo = 2L
 

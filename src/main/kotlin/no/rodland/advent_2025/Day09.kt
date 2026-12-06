@@ -20,6 +20,8 @@ class Day09(val input: List<String>) : Day<Long, Long, Pair<List<Pos>, List<Pair
 
     fun area(p: Pos, q: Pos): Long = (abs(q.x - p.x).toLong() + 1) * (abs(q.y - p.y).toLong() + 1)
 
+    // part 2 was missing from 2025. looked at it again in 2026 and let Claude help me along the way - Claude wrote this one
+    // (and changed parse() to keep the red tiles in input order).
     override fun partTwo(): Long {
         val (points, pairs) = parsed
 
