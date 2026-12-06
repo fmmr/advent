@@ -15,9 +15,11 @@
 #   -n      do not commit
 #
 # The automatic pick: among the code blocks in the puzzle text, ignore the ones that look like
-# answers/annotations (lines like "label: value", "^" markers, trailing "..."), then take the
-# largest (most characters), first one on ties. The candidates are always listed, so re-run with
-# -e / -t if it picked the wrong one. Existing Day/Test files are never overwritten.
+# answers/annotations (lines like "label: value", "^" markers, trailing "..."), then prefer the ones
+# that only use characters the real puzzle input uses (digits and letters count as one kind each, so
+# diagrams with |, +, arrows etc. lose to a real example), then take the largest (most characters),
+# first one on ties. The candidates are always listed, so re-run with -e / -t if it picked the wrong
+# one. Existing Day/Test files are never overwritten.
 #
 # needs auth.txt next to this script (AOC_SESSION_COOKIE=...). The cookie is never printed.
 
@@ -96,7 +98,7 @@ else
     fetch "https://adventofcode.com/${YEAR}/day/${DAY_NO_ZEROS}" "$TMP/page.html"
     PY=$(cat <<'PYEOF'
 import re, html, sys
-page, part, pick, out = sys.argv[1:5]
+page, part, pick, out, input_path = sys.argv[1:6]
 s = open(page, encoding="utf-8").read()
 arts = re.findall(r'<article class="day-desc">(.*?)</article>', s, re.S)
 idx = int(part) - 1
@@ -118,9 +120,20 @@ def labelled(t):   # answer listings: "0: (no buttons pushed)", "11: [9][oct]"
     ls = nonempty(t)
     return bool(ls) and sum(1 for l in ls if re.match(r'^\S+: ', l)) * 2 >= len(ls)
 
+def alphabet(t):   # the kinds of characters used: digits -> "0", letters -> "a", everything else as it is
+    return {"0" if c.isdigit() else "a" if c.isalpha() else c for c in t if c != "\n"}
+
+# an example input can only use characters that the real puzzle input uses too - diagrams that illustrate
+# the idea (|, +, arrows, ...) and answer listings typically do not. (needs the real input for reference)
+input_alphabet = alphabet(open(input_path, encoding="utf-8", errors="replace").read())
+
+def like_input(t):
+    return alphabet(t) <= input_alphabet
+
 strict = [i for i, t in enumerate(blocks) if nonempty(t) and not annotated(t) and not labelled(t)]
 relaxed = [i for i, t in enumerate(blocks) if nonempty(t) and not annotated(t)]
-candidates = strict or relaxed
+base = strict or relaxed
+candidates = [i for i in base if like_input(blocks[i])] or base   # fall back if none looks like the input
 
 chosen = None
 if pick != "auto":
@@ -134,7 +147,12 @@ elif candidates:
 print(f"code blocks in part {part} text: {len(blocks)}")
 for i, t in enumerate(blocks):
     first = nonempty(t)[0][:45] if nonempty(t) else ""
-    note = "" if i in candidates else "  (skipped: looks like output/annotation)"
+    if i in candidates:
+        note = ""
+    elif i in base:
+        note = "  (skipped: uses characters the puzzle input never uses)"
+    else:
+        note = "  (skipped: looks like output/annotation)"
     mark = "->" if i == chosen else "  "
     print(f" {mark} [{i}] lines={len(t.split(chr(10))):<3} chars={len(t):<4} {first!r}{note}")
 if chosen is None:
@@ -142,7 +160,7 @@ if chosen is None:
 open(out, "w", encoding="utf-8").write(blocks[chosen])
 PYEOF
 )
-    python3 -I -c "$PY" "$TMP/page.html" "$PART" "$PICK" "$TMP/example.txt"
+    python3 -I -c "$PY" "$TMP/page.html" "$PART" "$PICK" "$TMP/example.txt" "$REL_INPUT"
     rc=$?
     case $rc in
         0) EXAMPLE_FOUND=1 ;;
