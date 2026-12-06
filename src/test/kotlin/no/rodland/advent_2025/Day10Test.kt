@@ -18,7 +18,7 @@ internal class Day10Test {
     private val resultTestOne = 7L
     private val resultTestTwo = 33L
     private val resultOne = 522L
-    private val resultTwo = 2L
+    private val resultTwo = 18105L
 
     val test = defaultTestSuiteParseOnInit(
         Day10(data10),
@@ -76,6 +76,7 @@ internal class Day10Test {
             report(test.testPart2)
         }
 
+        @Slow(1300)
         @Test
         fun `10,2,live,1`() {
             report(test.livePart2)
