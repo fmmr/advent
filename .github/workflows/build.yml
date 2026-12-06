@@ -10,13 +10,20 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set up JDK 25
-        uses: actions/setup-java@v3
+        uses: actions/setup-java@v6
         with:
           java-version: '25'
           distribution: 'temurin'
           cache: 'maven'
+      # setup-java only caches ~/.m2/repository, not the Maven distribution mvnw downloads (~/.m2/wrapper).
+      # without this, every run fetches apache-maven-*-bin.zip from Maven Central and can get a 429.
+      - name: Cache Maven wrapper
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/wrapper
+          key: maven-wrapper-${{ hashFiles('.mvn/wrapper/maven-wrapper.properties') }}
       - name: Build with Maven
         run: ./mvnw --batch-mode --update-snapshots -DskipTests package
       - name: Test
