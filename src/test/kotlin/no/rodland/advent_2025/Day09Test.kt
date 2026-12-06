@@ -16,9 +16,9 @@ internal class Day09Test {
     private val test09 = "2025/input_09_test.txt".readFile()
 
     private val resultTestOne = 50L
-    private val resultTestTwo = 2L
+    private val resultTestTwo = 24L
     private val resultOne = 4758598740L
-    private val resultTwo = 2L
+    private val resultTwo = 1474699155L
 
     val test = defaultTestSuiteParseOnInit(
         Day09(data09),
@@ -29,6 +29,7 @@ internal class Day09Test {
         resultTwo,
         { Day09(data09) },
         { Day09(test09) },
+        numTestPart2 = 2
     )
 
     @Nested
