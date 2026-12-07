@@ -60,6 +60,10 @@ data class Pos3D(val x: Int, val y: Int, val z: Int) : SpacePos() {
 data class Pos(val x: Int, val y: Int) : SpacePos(), Comparable<Pos> {
     constructor(str: String, x: Int = str.split(",").first().trim().toInt(), y: Int = str.split(",").last().trim().toInt()) : this(x, y)
 
+    override fun toString(): String {
+        return "$x,$y"
+    }
+
     override fun compareTo(other: Pos): Int {
         val yComp = y.compareTo(other.y)
         return if (yComp == 0) {

@@ -5,6 +5,8 @@ import no.rodland.advent.Pos
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
+private typealias ColumnToRow = Map<Int, Int>
+
 // template generated: 07/12/2026
 // Fredrik Rødland 2026
 
@@ -14,7 +16,7 @@ class Day07(val input: List<String>) : Day<String, String, Map<String, List<Inst
 
     override fun partOne(): String {
         val byName = parsed.mapValues { (_, instructions) -> instructions.last() }
-        return byName.getValue("SHOVEL").pos(byName).let { "${it.x},${it.y}" }
+        return byName.getValue("SHOVEL").pos(byName).toString()
     }
 
     // part 2: let Claude help me along the way. my idea: the duplicates are not conflicts, just more information.
@@ -30,7 +32,7 @@ class Day07(val input: List<String>) : Day<String, String, Map<String, List<Inst
         val table = toTable(instructions, names)
         val columnToRow = normalize(table, names.size)
 
-        return coordinates("X", names, table, columnToRow).let{ "${it.x},${it.y}" }
+        return coordinates("X", names, table, columnToRow).toString()
     }
 
     // one row per equation, one column per point, and then two more columns for the number on the right side
@@ -115,8 +117,6 @@ class Day07(val input: List<String>) : Day<String, String, Map<String, List<Inst
     override val day = "07".toInt()
 }
 
-/** column number -> the number of the row that owns that column (the row that reads: point = number) */
-private typealias ColumnToRow = Map<Int, Int>
 
 /** sum(coefficient * point) = value - an equation over the points (the value is an x,y pair) */
 data class Terms(val coefficients: Map<String, Int>, val value: Pos)
