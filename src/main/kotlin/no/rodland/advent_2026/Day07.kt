@@ -81,12 +81,14 @@ class Day07(val input: List<String>) : Day<String, String, Map<String, List<Inst
         names.indexOf(point).let { col ->
             val row = rowOwning[col] ?: error("no row owns $point")
             val rowData = table[row]
-            check(rowData[col] == 1.0) { "row $row does not own column $col" }
-            check(names.indices.filter { it != col }.all { abs(rowData[it]) < 1e-9 }) { "hm - some values are non-zero in owned row: $row" }
             val x = rowData[names.size]
             val y = rowData[names.size + 1]
-            if (abs(x - x.roundToInt()) > 1e-6) error("$point is not pinned down: it is at $x,$y")
-            if (abs(y - y.roundToInt()) > 1e-6) error("$point is not pinned down: it is at $x,$y")
+
+            check(rowData[col] == 1.0) { "row $row does not own column $col" }
+            check(names.indices.filter { it != col }.all { abs(rowData[it]) < 1e-9 }) { "hm - some values are non-zero in owned row: $row" }
+            check(abs(x - x.roundToInt()) < 1e-6) { "$point is not pinned down (x): it is at $x,$y" }
+            check(abs(y - y.roundToInt()) < 1e-6) { "$point is not pinned down (y): it is at $x,$y" }
+
             return "${x.roundToInt()},${y.roundToInt()}"
         }
     }
