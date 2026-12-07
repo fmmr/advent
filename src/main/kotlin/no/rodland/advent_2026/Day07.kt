@@ -30,7 +30,7 @@ class Day07(val input: List<String>) : Day<String, String, Map<String, List<Inst
         val table = toTable(instructions, names)
         val columnToRow = normalize(table, names.size)
 
-        return coordinates("X", names, table, columnToRow)
+        return coordinates("X", names, table, columnToRow).let{ "${it.x},${it.y}" }
     }
 
     // one row per equation, one column per point, and then two more columns for the number on the right side
@@ -77,7 +77,7 @@ class Day07(val input: List<String>) : Day<String, String, Map<String, List<Inst
     // find the row that owns the point and read the answer off it. but only if it is really pinned down:
     // the row must not mention any point that nothing owns, and the numbers must be whole.
     @Suppress("SameParameterValue")
-    private fun coordinates(point: String, names: List<String>, table: List<DoubleArray>, columnToRow: ColumnToRow): String {
+    private fun coordinates(point: String, names: List<String>, table: List<DoubleArray>, columnToRow: ColumnToRow): Pos {
         names.indexOf(point).let { col ->
             val row = columnToRow[col] ?: error("no row owns $point")
             val rowData = table[row]
@@ -89,7 +89,7 @@ class Day07(val input: List<String>) : Day<String, String, Map<String, List<Inst
             check(abs(x - x.roundToInt()) < 1e-6) { "$point is not pinned down (x): it is at $x,$y" }
             check(abs(y - y.roundToInt()) < 1e-6) { "$point is not pinned down (y): it is at $x,$y" }
 
-            return "${x.roundToInt()},${y.roundToInt()}"
+            return Pos(x.roundToInt(),y.roundToInt())
         }
     }
 
