@@ -19,7 +19,7 @@ class Day07(val input: List<String>) : Day<String, String, Map<String, List<Inst
 
     // part 2: let Claude help me along the way. my idea: the duplicates are not conflicts, just more information.
     // Claude's idea: write all three instructions on the same form (terms()) and solve it as a linear system.
-    // Claude explained the method step by step, and I wrote tableOf, cleanUp and readOff myself (with Claude reviewing).
+    // Claude explained the method step by step, and I wrote toTable, normalize and coordinates myself (with Claude reviewing).
     //
     // every line is an equation, and they are all true at the same time - a duplicate is just one more equation.
     // so: write them all in a table of numbers, solve the table, and read off X.
@@ -27,15 +27,15 @@ class Day07(val input: List<String>) : Day<String, String, Map<String, List<Inst
         val instructions = parsed.values.flatten()
         val names = instructions.flatMap { listOf(it.name) + it.references() }.distinct()
 
-        val table = tableOf(instructions, names)
-        val rowOwning = cleanUp(table, names.size)
+        val table = toTable(instructions, names)
+        val columnToRow = normalize(table, names.size)
 
-        return readOff("X", names, table, rowOwning)
+        return coordinates("X", names, table, columnToRow)
     }
 
     // one row per equation, one column per point, and then two more columns for the number on the right side
     // (x and y have the same coefficients, so one table solves both)
-    private fun tableOf(instructions: List<Instruction>, names: List<String>): List<DoubleArray> {
+    private fun toTable(instructions: List<Instruction>, names: List<String>): List<DoubleArray> {
         return instructions.map { instr ->
             val terms = instr.terms()
             val row = DoubleArray(names.size + 2)
@@ -51,7 +51,7 @@ class Day07(val input: List<String>) : Day<String, String, Map<String, List<Inst
     // for each column, find a row to "own" it, scale that row so the column has a 1 in it, and subtract
     // it from all other rows so they get a 0 in that column. an owning row then reads: point = number.
     // returns which row owns which column.
-    private fun cleanUp(table: List<DoubleArray>, columns: Int): Map<Int, Int> {
+    private fun normalize(table: List<DoubleArray>, columns: Int): ColumnToRow {
         val owner = mutableMapOf<Int, Int>()
         val claimed = mutableSetOf<Int>()
         for (col in 0 until columns) {
@@ -77,9 +77,9 @@ class Day07(val input: List<String>) : Day<String, String, Map<String, List<Inst
     // find the row that owns the point and read the answer off it. but only if it is really pinned down:
     // the row must not mention any point that nothing owns, and the numbers must be whole.
     @Suppress("SameParameterValue")
-    private fun readOff(point: String, names: List<String>, table: List<DoubleArray>, rowOwning: Map<Int, Int>): String {
+    private fun coordinates(point: String, names: List<String>, table: List<DoubleArray>, columnToRow: ColumnToRow): String {
         names.indexOf(point).let { col ->
-            val row = rowOwning[col] ?: error("no row owns $point")
+            val row = columnToRow[col] ?: error("no row owns $point")
             val rowData = table[row]
             val x = rowData[names.size]
             val y = rowData[names.size + 1]
@@ -114,6 +114,9 @@ class Day07(val input: List<String>) : Day<String, String, Map<String, List<Inst
 
     override val day = "07".toInt()
 }
+
+/** column number -> the number of the row that owns that column (the row that reads: point = number) */
+private typealias ColumnToRow = Map<Int, Int>
 
 /** sum(coefficient * point) = value - an equation over the points (the value is an x,y pair) */
 data class Terms(val coefficients: Map<String, Int>, val value: Pos)
