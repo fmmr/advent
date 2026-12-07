@@ -15,9 +15,9 @@ internal class Day07Test {
     private val data07 = "2026/input_07.txt".readFile()
     private val test07 = "2026/input_07_test.txt".readFile()
 
-    private val resultTestOne = 0L
+    private val resultTestOne = "10185,13797"
     private val resultTestTwo = 0L
-    private val resultOne = 0L
+    private val resultOne = ""
     private val resultTwo = 0L
 
     val test = defaultTestSuiteParseOnInit(
