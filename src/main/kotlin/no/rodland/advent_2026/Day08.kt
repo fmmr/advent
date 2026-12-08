@@ -1,6 +1,7 @@
 package no.rodland.advent_2026
 
 import no.rodland.advent.Day
+import kotlin.math.sqrt
 
 // template generated: 08/12/2026
 // Fredrik Rødland 2026
@@ -51,7 +52,7 @@ class Day08(val input: List<String>) : Day<String, String, Parameters> {
 
     private fun getLetterForPos(parameters: Parameters, position: Long): String {
         if (position < parameters.seed.length) return parameters.seed[position.toInt()].toString()
-        val step = getStepForPos(position, parameters.seed)
+        val step = getStepForPosOptimized(position, parameters.seed)
         val blockStart = getLengthAfter(parameters.seed, step - 1)
         val lastPositionOfSlice = 2 * (step - 1)
         val pairSum = blockStart + lastPositionOfSlice
@@ -67,6 +68,17 @@ class Day08(val input: List<String>) : Day<String, String, Parameters> {
     }
 
     private fun getStepForPos(position: Long, seed: String): Long = generateSequence(0L) { it + 1 }.first { getLengthAfter(seed, it) > position }
+
+    // the above I wrote is pretty slow.  I asked claude to optimtize it.
+    // instead of trying every step: n(n+1)/2 = q has the solution n = (sqrt(1 + 8q) - 1) / 2. that is a very good
+    // guess (it is a double, so it can be off by one), and then we nudge it into place.
+    private fun getStepForPosOptimized(position: Long, seed: String): Long {
+        val q = (position - seed.length).coerceAtLeast(0)
+        var step = ((sqrt(1.0 + 8 * q) - 1) / 2).toLong()
+        while (step > 0 && getLengthAfter(seed, step - 1) > position) step--   // guessed too high
+        while (getLengthAfter(seed, step) <= position) step++                  // guessed too low
+        return step
+    }
 
     private fun debugGetLength(parameters: Parameters) {
         (0..5).forEach {

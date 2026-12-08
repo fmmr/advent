@@ -29,7 +29,7 @@ internal class Day08Test {
         resultTwo,
         { Day08(data08) },
         { Day08(test08) },
-        numTestPart2 = 1,
+        numTestPart2 = 20,
     )
 
     @Nested
