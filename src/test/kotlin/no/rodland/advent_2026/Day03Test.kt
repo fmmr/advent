@@ -29,7 +29,6 @@ internal class Day03Test {
         resultTwo,
         { Day03(data03) },
         { Day03(test03) },
-        50,50
     )
 
     @Nested

@@ -29,7 +29,6 @@ internal class Day08Test {
         resultTwo,
         { Day08(data08) },
         { Day08(test08) },
-        numTestPart2 = 20,
     )
 
     @Nested
@@ -77,7 +76,6 @@ internal class Day08Test {
         }
 
         @Test
-        @Slow(600)
         fun `08,2,live,1`() {
             report(test.livePart2)
         }
