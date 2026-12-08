@@ -15,10 +15,10 @@ internal class Day08Test {
     private val data08 = "2026/input_08.txt".readFile()
     private val test08 = "2026/input_08_test.txt".readFile()
 
-    private val resultTestOne = 0L
-    private val resultTestTwo = 0L
-    private val resultOne = 0L
-    private val resultTwo = 0L
+    private val resultTestOne = "dceacbed"
+    private val resultTestTwo = "0"
+    private val resultOne = "tbqvkptbqjfqvftb"
+    private val resultTwo = "0"
 
     val test = defaultTestSuiteParseOnInit(
         Day08(data08),
