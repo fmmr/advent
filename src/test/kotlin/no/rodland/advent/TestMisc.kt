@@ -31,8 +31,13 @@ fun <T, U> report(test: AOCTest<T, U>) {
     }
     var endValue: U? = null
     val numTestsToRun = if (GHA) 1 else test.numTests
+    // the first runs are slow while the JVM warms up, so they are not timed. part of the runs, not extra ones:
+    // none when there are fewer than 3 runs, otherwise a tenth of them (at least 1, at most 5)
+    val numWarmUp = if (numTestsToRun < 3) 0 else (numTestsToRun / 10).coerceIn(1, 5)
+    val numTimed = numTestsToRun - numWarmUp
+    repeat(numWarmUp) { test.function(test.data) }
     val nanos = measureTimedValue {
-        repeat(numTestsToRun) {
+        repeat(numTimed) {
             val value = test.function(test.data) to test.expected
             if (value.first != value.second) {
                 println("❌ Result: ${value.first}  🎯 Expected: ${test.expected}")
@@ -44,9 +49,9 @@ fun <T, U> report(test: AOCTest<T, U>) {
     if (numTestsToRun == 1) {
         println("🎁 Result: $endValue (OK)  ⏱️ ${nanos.duration}")
     } else {
-        val avg = nanos.duration / numTestsToRun
+        val avg = nanos.duration / numTimed
         println("🎁 Result: $endValue (OK)")
-        println("🧪 Ran $numTestsToRun, ⏱️ pr_test: $avg")
+        println("🧪 Ran $numTestsToRun ($numWarmUp warm-up, not timed), ⏱️ pr_test: $avg")
     }
     println()
 }
