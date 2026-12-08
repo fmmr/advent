@@ -236,31 +236,12 @@ internal class Day__DAY__Test {
         resultOne,
         resultTestTwo,
         resultTwo,
-        { Day__DAY__(data__DAY__) },
-        { Day__DAY__(test__DAY__) },
     )
 
-    @Nested
-    inner class Init {
-        @Test
-        fun `__DAY__,-,example,1`() {
-            report(AOCTest({ "123".toInt() }, Unit, 123, 5, "__DAY__".toInt(), Part.TWO, false, "example"))
-        }
-
-        @Test
-        fun `__DAY__,-,example,2`() {
-            report(test.initTest.copy())
-        }
-
-        @Test
-        fun `__DAY__,-,test,init`() {
-            report(test.initTest)
-        }
-
-        @Test
-        fun `__DAY__,-,live,init`() {
-            report(test.initLive)
-        }
+    // how to call a specific function from the main class
+    @Test
+    fun `__DAY__,-,example`() {
+        report(AOCTest({ "123".toInt() }, Unit, 123, 5, "__DAY__".toInt(), Part.TWO, false, "example"))
     }
 
     @Nested

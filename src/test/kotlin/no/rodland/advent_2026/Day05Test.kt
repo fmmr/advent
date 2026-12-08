@@ -27,31 +27,12 @@ internal class Day05Test {
         resultOne,
         resultTestTwo,
         resultTwo,
-        { Day05(data05) },
-        { Day05(test05) },
     )
 
-    @Nested
-    inner class Init {
-        @Test
-        fun `05,-,example,1`() {
-            report(AOCTest({ "123".toInt() }, Unit, 123, 5, "05".toInt(), Part.TWO, false, "example"))
-        }
-
-        @Test
-        fun `05,-,example,2`() {
-            report(test.initTest.copy())
-        }
-
-        @Test
-        fun `05,-,test,init`() {
-            report(test.initTest)
-        }
-
-        @Test
-        fun `05,-,live,init`() {
-            report(test.initLive)
-        }
+    // how to call a specific function from the main class
+    @Test
+    fun `05,-,example`() {
+        report(AOCTest({ "123".toInt() }, Unit, 123, 5, "05".toInt(), Part.TWO, false, "example"))
     }
 
     @Nested
