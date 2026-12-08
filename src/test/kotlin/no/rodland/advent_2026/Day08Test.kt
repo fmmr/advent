@@ -16,9 +16,9 @@ internal class Day08Test {
     private val test08 = "2026/input_08_test.txt".readFile()
 
     private val resultTestOne = "dceacbed"
-    private val resultTestTwo = "0"
+    private val resultTestTwo = "edebcaac"
     private val resultOne = "tbqvkptbqjfqvftb"
-    private val resultTwo = "0"
+    private val resultTwo = "fkpttfvqjfkpqbqj"
 
     val test = defaultTestSuiteParseOnInit(
         Day08(data08),
@@ -29,6 +29,7 @@ internal class Day08Test {
         resultTwo,
         { Day08(data08) },
         { Day08(test08) },
+        numTestPart2 = 1,
     )
 
     @Nested
@@ -70,11 +71,13 @@ internal class Day08Test {
     @Nested
     inner class `Part 2` {
         @Test
+        @Slow(330)
         fun `08,2,test`() {
             report(test.testPart2)
         }
 
         @Test
+        @Slow(450)
         fun `08,2,live,1`() {
             report(test.livePart2)
         }
