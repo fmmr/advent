@@ -21,17 +21,15 @@ class Day08(val input: List<String>) : Day<String, String, Parameters> {
         return getPassword(previous + strToReverse, i + 1, length)
     }
 
-    // part 2: let Claude help me along the way. i expected part 1's string building to blow up (10^14 letters), and
-    // the general idea was clear: ask "what letter is at position p?" and walk the position back, through the steps,
-    // until it lands in the seed. what Claude helped with was working out the steps to implement it (length after a
-    // step, which step made a position, the mirror), one at a time. I wrote the code myself.
+    // part 2: I expected part 1's string building to blow up (10^14 letters), and the general idea was clear:
+    // ask "what letter is at position p?" and walk the position back, through the steps,
+    // until it lands in the seed. let Claude help me work out the steps to implement it (length after a
+    // step, which step made a position, the mirror), one at a time. I wrote it myself.
     override fun partTwo(): String {
         val paramsPart2 = params.copy(start = params.start + 100000000000000L)
-
-        val password = (0..<paramsPart2.length).map {
+        return (0..<paramsPart2.length).joinToString("") {
             getLetterForPos(paramsPart2, paramsPart2.start + it)
-        }.joinToString("")
-        return password
+        }
     }
 
     private fun debug(paramsPart2: Parameters) {
@@ -82,14 +80,9 @@ class Day08(val input: List<String>) : Day<String, String, Parameters> {
     }
 
     // "Seed: abcde", "Password start: 60", "Password length: 8"
-    override fun List<String>.parse(): Parameters = Parameters(
-        seed = this[0].substringAfter(": "),
-        start = this[1].substringAfter(": ").toLong() - 1,
-        length = this[2].substringAfter(": ").toInt(),
-    )
+    override fun List<String>.parse() = Parameters(this[0].substringAfter(": "), this[1].substringAfter(": ").toLong() - 1, this[2].substringAfter(": ").toInt())
 
     override val day = "08".toInt()
 }
 
-/** start is 0-based (the puzzle text is 1-based: "starting at 60th letter" is start = 59) */
 data class Parameters(val seed: String, val start: Long, val length: Int)

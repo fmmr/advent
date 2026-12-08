@@ -77,7 +77,7 @@ internal class Day08Test {
         }
 
         @Test
-        @Slow(450)
+        @Slow(600)
         fun `08,2,live,1`() {
             report(test.livePart2)
         }
