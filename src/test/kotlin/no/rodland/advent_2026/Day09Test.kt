@@ -15,7 +15,7 @@ internal class Day09Test {
     private val data09 = "2026/input_09.txt".readFile()
     private val test09 = "2026/input_09_test.txt".readFile()
 
-    private val resultTestOne = 0L
+    private val resultTestOne = 1853455L
     private val resultTestTwo = 0L
     private val resultOne = 0L
     private val resultTwo = 0L
@@ -35,11 +35,41 @@ internal class Day09Test {
         report(AOCTest({ "123".toInt() }, Unit, 123, 5, "09".toInt(), Part.TWO, false, "example"))
     }
 
+    private fun partOneOf(name: String, board: String, expected: Long) =
+        report(AOCTest({ Day09(board.lines()).partOne() }, Unit, expected, 1, "09".toInt(), Part.ONE, false, name))
+
     @Nested
     inner class `Part 1` {
         @Test
         fun `09,1,test`() {
             report(test.testPart1)
+        }
+
+        // already complete: nothing to deduce, just the print times and the position factors
+        @Test
+        fun `09,1,test,tiny`() {
+            partOneOf(
+                "tiny", """
+                F-7
+                |#|
+                L-J
+                """.trimIndent(), 50104L
+            )
+        }
+
+        // lots of dots with only one possible shape each, and some that can't be deduced (they cost nothing)
+        @Test
+        fun `09,1,test,6x6`() {
+            partOneOf(
+                "6x6", """
+                ...#..
+                ......
+                F...F.
+                L..7..
+                ......
+                ...#..
+                """.trimIndent(), 290521L
+            )
         }
 
         @Test
