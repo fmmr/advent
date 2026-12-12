@@ -1,6 +1,7 @@
 package no.rodland.advent_2026
 
 import no.rodland.advent.*
+import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
 import readFile
@@ -15,9 +16,9 @@ internal class Day10Test {
     private val data10 = "2026/input_10.txt".readFile()
     private val test10 = "2026/input_10_test.txt".readFile()
 
-    private val resultTestOne = 0L
+    private val resultTestOne = 48384L
     private val resultTestTwo = 0L
-    private val resultOne = 0L
+    private val resultOne = 60345040896L
     private val resultTwo = 0L
 
     val test = defaultTestSuiteParseOnInit(
@@ -33,6 +34,52 @@ internal class Day10Test {
     @Test
     fun `10,-,example`() {
         report(AOCTest({ "123".toInt() }, Unit, 123, 5, "10".toInt(), Part.TWO, false, "example"))
+    }
+
+    private fun parse(lines: List<String>): List<Maze> = with(Day10(emptyList())) { lines.parse() }
+
+    @Nested
+    inner class Parse {
+        @Test
+        fun `the example has three regions with as many shelters as robots`() {
+            val mazes = parse(test10)
+            assertThat(mazes.map { it.robots.size }).containsExactly(3, 4, 3)
+            assertThat(mazes.map { it.shelters.size }).containsExactly(3, 4, 3)
+        }
+
+        @Test
+        fun `robots and shelters are found by column and row`() {
+            val first = parse(test10).first()
+            assertThat(first.robots).containsExactly(Pos(1, 1), Pos(7, 1), Pos(13, 1))
+            assertThat(first.shelters).containsExactly(Pos(5, 5), Pos(11, 5), Pos(17, 5))
+        }
+
+        @Test
+        fun `the live input has five regions`() {
+            val mazes = parse(data10)
+            assertThat(mazes.map { it.robots.size }).containsExactly(4, 12, 5, 3, 2)
+            assertThat(mazes.map { it.shelters.size }).containsExactly(4, 12, 5, 3, 2)
+        }
+    }
+
+    @Nested
+    inner class Distances {
+        @Test
+        fun `from each robot to each shelter, null where it can not get there`() {
+            val first = parse(test10).first()
+            assertThat(first.distances()).containsExactly(
+                listOf(8, null, null),
+                listOf(null, 8, null),
+                listOf(null, null, 12),
+            )
+        }
+
+        @Test
+        fun `the second and third region`() {
+            val (_, second, third) = parse(test10)
+            assertThat(second.distances().map { row -> row.filterNotNull() }).containsExactly(listOf(8), listOf(8), listOf(8), listOf(12))
+            assertThat(third.distances().map { row -> row.filterNotNull() }).containsExactly(listOf(12), listOf(24), listOf(12))
+        }
     }
 
     @Nested
