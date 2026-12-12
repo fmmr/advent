@@ -17,9 +17,9 @@ internal class Day12Test {
     private val data12 = "2026/input_12.txt".readFile()
     private val test12 = "2026/input_12_test.txt".readFile()
 
-    private val resultTestOne = 0L
+    private val resultTestOne = 19472200L
     private val resultTestTwo = 0L
-    private val resultOne = 0L
+    private val resultOne = 882507599436548L
     private val resultTwo = 0L
 
     val test = defaultTestSuiteParseOnInit(
@@ -85,14 +85,14 @@ internal class Day12Test {
         @Test
         fun `a room where all four doors connect`() {
             val t = compact('T')
-            assertThat(t.size).isEqualTo(5)
+            assertThat(t.size).isEqualTo(5L)
             assertThat(t.doors).containsExactlyInAnyOrder(top, bottom, left, right)
-            assertThat(t.distance(bottom, left)).isEqualTo(4)
-            assertThat(t.distance(bottom, right)).isEqualTo(4)
-            assertThat(t.distance(right, top)).isEqualTo(4)
-            assertThat(t.distance(bottom, top)).isEqualTo(6)
-            assertThat(t.distance(left, right)).isEqualTo(6)
-            assertThat(t.distance(left, top)).isEqualTo(8)
+            assertThat(t.distance(bottom, left)).isEqualTo(4L)
+            assertThat(t.distance(bottom, right)).isEqualTo(4L)
+            assertThat(t.distance(right, top)).isEqualTo(4L)
+            assertThat(t.distance(bottom, top)).isEqualTo(6L)
+            assertThat(t.distance(left, right)).isEqualTo(6L)
+            assertThat(t.distance(left, top)).isEqualTo(8L)
         }
 
         @Test
@@ -105,8 +105,8 @@ internal class Day12Test {
         fun `a room with two separate lanes`() {
             val two = compact('2')
             assertThat(two.distances).hasSize(2)
-            assertThat(two.distance(bottom, right)).isEqualTo(4)
-            assertThat(two.distance(left, top)).isEqualTo(4)
+            assertThat(two.distance(bottom, right)).isEqualTo(4L)
+            assertThat(two.distance(left, top)).isEqualTo(4L)
             assertThat(two.distance(left, right)).isNull()
         }
 
@@ -120,8 +120,35 @@ internal class Day12Test {
         @Test
         fun `in the live input the doors are in the middle, and J N and h have none`() {
             val blocks = parse(data12).mapValues { (_, room) -> room.mundane.compact() }
-            assertThat(blocks.values.flatMap { it.doors }).allSatisfy { assertThat(it.offset).isEqualTo(9) }
+            assertThat(blocks.values.flatMap { it.doors }).allSatisfy { assertThat(it.offset).isEqualTo(9L) }
             assertThat(blocks.filterValues { it.doors.isEmpty() }.keys).containsExactlyInAnyOrder('J', 'N', 'h')
+        }
+    }
+
+    // the fewest steps from the left to the right of room T, after some recursive expansions
+    @Nested
+    inner class Crossing {
+        private fun crossing(expansions: Int) = shortestCrossing(parse(test12), expansions)
+
+        @Test
+        fun `no expansions - the 25 by 25 map`() {
+            assertThat(crossing(0)).isEqualTo(40L)
+        }
+
+        @Test
+        fun `one expansion`() {
+            assertThat(crossing(1)).isEqualTo(222L)
+        }
+
+        @Test
+        fun `two and three expansions`() {
+            assertThat(crossing(2)).isEqualTo(1168L)
+            assertThat(crossing(3)).isEqualTo(6006L)
+        }
+
+        @Test
+        fun `eight expansions - the 9765625 by 9765625 map`() {
+            assertThat(crossing(8)).isEqualTo(19472200L)
         }
     }
 
