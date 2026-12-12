@@ -17,9 +17,9 @@ internal class Day10Test {
     private val test10 = "2026/input_10_test.txt".readFile()
 
     private val resultTestOne = 48384L
-    private val resultTestTwo = 0L
+    private val resultTestTwo = 11424L
     private val resultOne = 60345040896L
-    private val resultTwo = 0L
+    private val resultTwo = 1081866240L
 
     val test = defaultTestSuiteParseOnInit(
         Day10(data10),
@@ -83,6 +83,14 @@ internal class Day10Test {
     }
 
     @Nested
+    inner class Broadcast {
+        @Test
+        fun `the example regions - 21, 16 and 34 instructions`() {
+            assertThat(parse(test10).map { it.fewestBroadcasts() }).containsExactly(21L, 16L, 34L)
+        }
+    }
+
+    @Nested
     inner class `Part 1` {
         @Test
         fun `10,1,test`() {
@@ -103,6 +111,7 @@ internal class Day10Test {
         }
 
         @Test
+        @Slow(350)
         fun `10,2,live,1`() {
             report(test.livePart2)
         }
